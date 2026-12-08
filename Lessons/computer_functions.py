@@ -34,6 +34,8 @@ def get_number(question, minimum, maximum):
             print("Please enter a number")
 
 def validate_computer(computer):
+    if not isinstance(computer, dict):
+        return False
     required_keys = ["brand", "ram", "storage"]
 
     for key in required_keys:
