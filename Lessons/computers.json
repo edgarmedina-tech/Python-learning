@@ -18,5 +18,10 @@
         "brand": "Test PC",
         "ram": 16,
         "storage": 512
+    },
+    {
+        "brand": "Validation Test PC",
+        "ram": 32,
+        "storage": 1000
     }
 ]

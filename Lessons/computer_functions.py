@@ -35,26 +35,26 @@ def get_number(question, minimum, maximum):
 
 def validate_computer(computer):
     if not isinstance(computer, dict):
-        return False
+        raise TypeError("Computer must be a dictionary")
     required_keys = ["brand", "ram", "storage"]
 
     for key in required_keys:
         if key not in computer:
-            return False
+            raise ValueError(f"Missing required key: {key}")
     
     if type(computer["brand"]) is not str:
-        return False
+        raise TypeError("Brand must be a string")
     if computer["brand"].strip() == "":
-        return False
+        raise ValueError("Brand cannot be empty")
     
     if type(computer["ram"]) is not int:
-        return False
+        raise TypeError("RAM must be an integer")
     if computer["ram"] <= 0:
-        return False
+        raise ValueError("RAM must be greater than zero")
     
     if type(computer["storage"]) is not int:
-        return False
+        raise TypeError("Storage must be an integer")
     if computer["storage"] <= 0:
-        return False
+        raise ValueError("Storage must be greater than zero")
     
     return True

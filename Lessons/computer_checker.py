@@ -51,8 +51,10 @@ if not isinstance(computers,list):
     raise SystemExit
 
 for computer in computers:
-    if not validate_computer(computer):
-        print("Error: computers.json contains invalid computer data.")
+    try:
+        validate_computer(computer)
+    except (TypeError, ValueError) as error:
+        print(f"Error: computers.json contains invalid computer data: {error}")
         raise SystemExit
 
 count = get_number("How many computers would you like to add? ", 1, 99)
